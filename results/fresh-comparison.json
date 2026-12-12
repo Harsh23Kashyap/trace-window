@@ -1,0 +1,9 @@
+{
+  "traces": 2048,
+  "emitted_tokens": 65536,
+  "token_mismatched_traces": 0,
+  "activation_mismatched_traces": 0,
+  "raw_byte_identical": true,
+  "first_sha256": "71e628094837d101c2e588c31a08845797702521364bac6a95abfda4e5e88b0a",
+  "fresh_sha256": "71e628094837d101c2e588c31a08845797702521364bac6a95abfda4e5e88b0a"
+}

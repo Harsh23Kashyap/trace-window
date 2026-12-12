@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect controlled GPT-2 traces, residual hidden-token ambiguity and held-out probe-panel comparisons."
+    />
+    <title>Trace Window — what a reply leaves unresolved</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to trace desk</a>
+    <header>
+      <a class="brand" href="#">TRACE <span>WINDOW</span></a>
+      <nav aria-label="Main">
+        <a href="#desk">Inspect</a><a href="#comparison">Compare</a
+        ><a href="#evidence">Study</a
+        ><button id="theme" aria-label="Switch color theme">Light</button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="rule-label">A controlled hidden-token study / GPT-2</div>
+        <h1>Same words.<br /><i>Different states?</i></h1>
+        <div class="hero-bottom">
+          <p>
+            Follow a reply one token at a time. See which of 64 held-out
+            hidden-token configurations it separates—and which remain
+            indistinguishable.
+          </p>
+          <a class="primary" href="#desk"
+            >Open the trace desk <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <div class="hero-lines" aria-hidden="true">
+          <svg viewBox="0 0 1000 120">
+            <path
+              d="M0 20H300L400 60H650L780 10H1000M0 60H650L780 60H1000M0 100H300L400 60H650L780 110H1000"
+              fill="none"
+              stroke="#cf8c71"
+              stroke-width="2"
+            />
+            <circle cx="400" cy="60" r="5" fill="#cf8c71" />
+            <circle cx="650" cy="60" r="5" fill="#cf8c71" />
+          </svg>
+        </div>
+      </section>
+      <p id="load-status" role="status">Loading the saved study…</p>
+      <div id="error" hidden>
+        <h2>The trace data didn’t load.</h2>
+        <p>No partial result will be shown as a completed comparison.</p>
+        <button id="retry">Try again</button>
+      </div>
+      <div id="app" hidden>
+        <section id="desk" tabindex="-1">
+          <div class="section-title">
+            <p class="label">01 / Inspect</p>
+            <h2>What does this prefix tell you?</h2>
+            <p>
+              Every mark represents one controlled configuration. A bucket
+              contains configurations with exactly the same observed token IDs
+              for the selected probe or panel.
+            </p>
+          </div>
+          <div class="desk">
+            <div class="control-panel">
+              <label
+                >Observation mode<select id="mode">
+                  <option value="single">One ordinary probe</option>
+                  <option value="panel">Selected four-probe panel</option>
+                </select></label
+              ><label>Probe<select id="probe"></select></label>
+              <p id="probe-text"></p>
+              <label for="prefix"
+                >Observed tokens per probe
+                <output id="prefix-output">8</output></label
+              ><input id="prefix" type="range" min="1" max="32" value="8" />
+              <div class="play-controls">
+                <button id="back">−1 token</button
+                ><button id="forward">+1 token</button
+                ><button id="play">Play prefix</button>
+              </div>
+              <p id="budget-label"></p>
+              <p class="small">
+                This finite candidate set is known to the audit. It is not a
+                claim that an unknown real system prompt can be recovered.
+              </p>
+            </div>
+            <div class="observations">
+              <div class="stats" aria-live="polite">
+                <p><strong id="largest">—</strong>largest bucket</p>
+                <p><strong id="pairs">—</strong>colliding pairs / 2,016</p>
+                <p><strong id="unique">—</strong>singletons / 64</p>
+              </div>
+              <div class="bucket-heading">
+                <h3>Candidate buckets</h3>
+                <p>Select a bucket to inspect its traces.</p>
+              </div>
+              <div id="buckets" class="buckets"></div>
+              <p id="bucket-status" role="status"></p>
+            </div>
+          </div>
+          <div class="witness">
+            <div>
+              <p class="label">Inside the selected bucket</p>
+              <h3 id="witness-title">Trace comparison</h3>
+              <p id="witness-description"></p>
+              <label>Candidate to inspect<select id="candidate"></select></label
+              ><button id="export">Download this audit view</button>
+              <p id="export-status" role="status"></p>
+            </div>
+            <div>
+              <label
+                >Panel trace to read<select id="trace-probe"></select
+              ></label>
+              <div class="transcripts">
+                <article>
+                  <h4 id="left-title"></h4>
+                  <pre id="left-text"></pre>
+                  <p id="left-hash" class="hash"></p>
+                </article>
+                <article>
+                  <h4 id="right-title"></h4>
+                  <pre id="right-text"></pre>
+                  <p id="right-hash" class="hash"></p>
+                </article>
+              </div>
+              <p id="state-note"></p>
+            </div>
+          </div>
+        </section>
+        <section id="comparison">
+          <div class="section-title">
+            <p class="label">02 / Compare</p>
+            <h2>One long probe, or a short panel?</h2>
+            <p>
+              Choices were made on 64 selection candidates and evaluated on 64
+              different candidates. The budgets below count emitted tokens, not
+              equal computation.
+            </p>
+          </div>
+          <div class="verdict">
+            <h3 id="finding"></h3>
+            <p id="finding-detail"></p>
+          </div>
+          <svg
+            id="comparison-chart"
+            viewBox="0 0 800 330"
+            role="img"
+            aria-label="Held-out collision-pair counts versus total generated tokens"
+          ></svg>
+          <div class="legend">
+            <span>● Selected panel</span><span>◆ Selected single</span
+            ><span>■ Fixed first probes</span>
+          </div>
+          <details>
+            <summary>Read the comparison table and controls</summary>
+            <div class="table-scroll">
+              <table>
+                <caption>
+                  Held-out candidate collisions at equal generated-token budgets
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Budget</th>
+                    <th scope="col">Panel pairs</th>
+                    <th scope="col">Single pairs</th>
+                    <th scope="col">Fixed pairs</th>
+                    <th scope="col">Same probe reused</th>
+                  </tr>
+                </thead>
+                <tbody id="comparison-rows"></tbody>
+              </table>
+            </div>
+            <p id="random-control"></p>
+            <p>
+              Repeating the same deterministic probe does not add a new
+              fingerprint. The all-16-probe descriptive ceiling spends 128
+              emitted tokens per candidate, so it is not an equal-budget
+              competitor.
+            </p>
+          </details>
+        </section>
+      </div>
+      <section id="evidence">
+        <p class="label">03 / Study</p>
+        <h2>Finite evidence. Visible limits.</h2>
+        <p>
+          Based on Liu, Soatto, Marchi, Chaudhari and Tabuada’s
+          <a href="https://proceedings.mlr.press/v288/liu25b.html"
+            >Observability of Latent States in Generative AI Models</a
+          >
+          (2025). This study extends their finite hidden-prompt ambiguity
+          analysis with a held-out multi-probe comparison.
+        </p>
+        <details>
+          <summary>What actually ran</summary>
+          <p>
+            One pinned GPT-2 checkpoint, 128 hash-selected non-EOS hidden-token
+            IDs, 16 authored benign probes and 32 greedy steps: 2,048 traces and
+            65,536 emitted tokens. Each step prepends the same hidden token to a
+            16-token rolling context. EOS is a literal token; generation
+            continues to the fixed horizon. This is a specified Type-1
+            adaptation, not the paper’s complete experimental reproduction.
+          </p>
+          <p>
+            Saved numeric-activation fingerprints let us check whether matching
+            token prefixes accompany different float32 hidden activations. A
+            fingerprint is a numeric diagnostic, not a proof about exact-real
+            state equality.
+          </p>
+        </details>
+        <details>
+          <summary>How probes were selected</summary>
+          <p>
+            Choose four distinct probes greedily on the selection candidates. At
+            each step, minimize the largest joint bucket, then colliding pairs,
+            then probe index. Each panel probe contributes eight tokens at the
+            primary endpoint. Choose the single-probe control on selection
+            candidates at 32 tokens. No evaluation candidate is used in either
+            choice.
+          </p>
+          <p>
+            All candidate IDs, probes, selection rules, analysis and independent
+            checker were frozen before collection. Pairwise equality
+            independently checks the bucket-based analysis. Shared candidate
+            pairs are dependent; no naive binomial confidence interval is
+            reported.
+          </p>
+        </details>
+        <details>
+          <summary>What these results cannot establish</summary>
+          <p>
+            Finite distinguishability does not establish unrestricted
+            observability or safety. The model and candidate list are
+            controlled; real hidden prompts are not represented by one token.
+            Several probes cost extra prefill and model work even when
+            emitted-token counts match. No soft prompts, adversarial hidden
+            prompts, backdoor training or private-prompt extraction are
+            implemented.
+          </p>
+          <p>
+            The study makes no claim about consciousness, emotions, current
+            production models or the paper’s full theorem. Negative results and
+            stronger controls remain visible.
+          </p>
+        </details>
+        <p>
+          <a href="https://github.com/Harsh23Kashyap/trace-window"
+            >Repository, protocol and saved traces ↗</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer>
+      Harsh Kashyap
+      <a href="mailto:harsh.kashyap2001@gmail.com"
+        >harsh.kashyap2001@gmail.com</a
+      ><span>Model outputs are labelled observations, not advice.</span>
+    </footer>
+  </body>
+</html>

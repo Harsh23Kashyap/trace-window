@@ -1,0 +1,4 @@
+results/** -text
+inputs/** -text
+PROTOCOL_SEAL.json -text
+EVIDENCE_SEAL.json -text

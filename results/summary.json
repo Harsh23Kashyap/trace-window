@@ -1,0 +1,38 @@
+{
+  "evaluation_candidates": 64,
+  "pair_denominator": 2016,
+  "selected_panel": [
+    14,
+    9,
+    4,
+    12
+  ],
+  "selected_single": 2,
+  "primary_pair_rate_difference": 0.05853174603174603,
+  "at32": {
+    "selected_panel": {
+      "max_bucket": 14,
+      "collision_pairs": 132,
+      "pair_rate": 0.06547619047619048,
+      "singletons": 17
+    },
+    "selected_single": {
+      "max_bucket": 4,
+      "collision_pairs": 14,
+      "pair_rate": 0.006944444444444444,
+      "singletons": 50
+    },
+    "fixed_panel": {
+      "max_bucket": 42,
+      "collision_pairs": 896,
+      "pair_rate": 0.4444444444444444,
+      "singletons": 2
+    },
+    "same_probe_reused": {
+      "max_bucket": 37,
+      "collision_pairs": 847,
+      "pair_rate": 0.4201388888888889,
+      "singletons": 0
+    }
+  }
+}

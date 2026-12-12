@@ -1,0 +1,7 @@
+{
+  "state": "pass",
+  "traces": 2048,
+  "tokens": 65536,
+  "methods_checked": 37,
+  "selection_replayed": true
+}

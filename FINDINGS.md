@@ -1,0 +1,13 @@
+# Trace Window — registered results
+
+At the primary32-emitted-token endpoint, the selected four-probe panel leaves132colliding pairs among64held-out hidden-token candidates; the selected long single probe leaves14. Pair-rate difference(panel minus single) is+5.853percentage points over2,016pairs. The proposed panel loses to this stronger conventional control. No benefit over the selected single probe is established.
+
+The fixed first-four-probe panel leaves896pairs; reusing the selected first probe leaves847. Twenty prospectively fixed hash-ordered panels range157–1,089pairs. The selected panel improves over those descriptive controls, but that does not reverse the primary negative result. All16probes at8tokens each leave13pairs at a larger128-token budget, not an equal-cost improvement.
+
+At8/16/24/32total emitted tokens, selected-panel collisions are847/583/213/132; selectedsingle1,030/64/21/14; fixedfirstprobes1,772/1,772/896/896; repeatedidenticalprobe847at everybudget. Four-probe selection on the first64candidates chose zero-based probes[14,9,4,12]; single selection chose probe2. Evaluation IDs were disjoint and did not choose the probes.
+
+All2,048traces/65,536emitted tokens were collected on pinnedGPT2, float32/eager attention/MPS. A full fresh run reproduced all emitted token IDs, all numeric activation hashes, all decoded prefixes and all raw trace bytes exactly(SHA25671e628094837d101c2e588c31a08845797702521364bac6a95abfda4e5e88b0a). The independent checker reconstructs selections and all methods using explicit pairwise equality rather than buckets. All41,916token-colliding pair comparisons across16probes and4registered horizons have differing saved numeric activation trajectories. These comparisons are dependent and are not41,916independent tests.
+
+The paper was read in full, including all appendices, with charts rendered and inspected. Our Type1adaptation uses one persistent hidden token and a fixed16-token visible context. It is not the fullSST2/GPT2/LLaMA2experiment, a theorem proof, unrestricted observability test, private-prompt extractor, backdoor experiment or security guarantee. Matching emitted budgets do not equalize prefill or FLOPs. The candidate census and authored probes do not support population claims.
+
+The application provides a prefix/partition explorer, actual matching transcript witnesses, numeric activation fingerprints, held-out comparison chart and source-bound audit export. Numerical browser checks cover528configurations and1,024public held-out trace rows. Native observations and remaining manual gaps are in QA.md. Publication is tracked independently of local research completion.

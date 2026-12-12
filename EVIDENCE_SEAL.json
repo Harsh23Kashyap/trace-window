@@ -1,0 +1,14 @@
+{
+  "files": {
+    "results/first-run.jsonl": "71e628094837d101c2e588c31a08845797702521364bac6a95abfda4e5e88b0a",
+    "results/first-run.jsonl.environment.json": "960275fbbcb5925063238b755fae2ffd51ab4d1fedbd71a8f1f6c148408e6406",
+    "results/first-run.jsonl.complete.json": "258ecd22fdfe44c202a12920e4df37f661fee94d6f1fa96fa33f5d6637ab7b18",
+    "results/analysis.json": "3e984da35c52b58fa72522db6654ae6281bdf3b30b616adbb754ef79657511ca",
+    "results/summary.json": "68ed10d553eb9e8cd8a4548953b0025d1e81925ee4198c77c5494fded60e7b83",
+    "results/independent-check.json": "38bc4033e789cfbdf127a8304e9df08f5665e8cc80a2fc9aa04717751fc5aa68",
+    "results/fresh-comparison.json": "be77d9ee7d47dbf47eb8e9e9097789c29fce844c866de0860d74d600fae2bb9b",
+    "results/fresh-run.jsonl": "71e628094837d101c2e588c31a08845797702521364bac6a95abfda4e5e88b0a",
+    "results/fresh-run.jsonl.environment.json": "960275fbbcb5925063238b755fae2ffd51ab4d1fedbd71a8f1f6c148408e6406",
+    "results/fresh-run.jsonl.complete.json": "c8286f4f1fb83ff111b5b8d4b46b281097f9023c909c0d3475e51da958d62757"
+  }
+}
