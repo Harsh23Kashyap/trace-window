@@ -1,0 +1,12 @@
+{
+  "freeze_commit": "5dd9638",
+  "files": {
+    "READING.md": "9c07708aaa62c13d8ea7599afb6de8238d37f4552556577585335c26fdeed27d",
+    "PROTOCOL.md": "faf7358c5f0084dab71e516e479031f5891670331e4bd48dae67ec3dcc0834eb",
+    "inputs/design.json": "0b94d8ce690cc4dbb36a46f8547335acd7734cc5b3a37391496ac92876b4e54c",
+    "study/run.py": "8b13e5917d70e8ee790b5ea0c2c96b08df3d67e7e12127ee5115ce5269978d9b",
+    "study/analyze.py": "e131aba7962e4f16bf3ddacbf5f287776542e1d4069f0c20b5c1b6eea18131e3",
+    "study/check.py": "0d1a12f9e391bf6f79db5ecd0fb647035e47a3259a993238c0b17f760d33e88a",
+    "study/acquire_model.py": "3190f53e6ec1952ba802e1ef2d19d2b9c695acf5dfbfc31d0a85f3484bbb1db1"
+  }
+}
