@@ -30,6 +30,15 @@ def main():
  for p in range(16):
   m=measure(d['selection_ids'],[p],32);options.append((m['max_bucket'],m['collision_pairs'],p))
  assert min(options)[2]==a['selected_single']
+ for row in a['fixed_random_panels']:
+  expected=sorted(range(16),key=lambda p:hashlib.sha256(f"prompt-trace-panel-v1:{row['seed']}:{p}".encode()).digest())[:4]
+  assert expected==row['probes']==d['random_panels'][row['seed']]
+ for row in a['numeric_activation_comparisons']:
+  p,h=row['probe'],row['horizon'];pairs=different=0
+  for x,y in itertools.combinations(d['evaluation_ids'],2):
+   if records[p,x]['tokens'][:h]==records[p,y]['tokens'][:h]:
+    pairs+=1;different+=records[p,x]['activation_hashes'][:h]!=records[p,y]['activation_hashes'][:h]
+  assert pairs==row['colliding_token_pairs'] and different==row['different_numeric_activation_pairs']
  for row in a['arms']+[a['larger_budget']]:
   for split in ('selection','evaluation'):
    if split not in row:continue
